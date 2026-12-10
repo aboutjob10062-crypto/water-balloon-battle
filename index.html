@@ -1637,8 +1637,10 @@ let MP = null;
 const netEvents = [];
 const MP_ICE = { iceServers: [
   { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
-  // Public relay (TURN) used only when a direct connection is impossible (same router, strict NAT, mobile data).
-  { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
+  // Relay (TURN) used only when a direct connection is impossible (same router, strict NAT, mobile data).
+  // Metered TURN (the old free openrelay.metered.ca public relay no longer resolves).
+  { urls: 'stun:stun.relay.metered.ca:80' },
+  { urls: ['turn:global.relay.metered.ca:80', 'turn:global.relay.metered.ca:80?transport=tcp', 'turn:global.relay.metered.ca:443', 'turns:global.relay.metered.ca:443?transport=tcp'], username: '2911171d2b448acf4cc73e06', credential: '4z1ZCV2nbZz21xGA' }
 ] };
 const ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const PU_ORDER = ['bomb', 'range', 'speed', 'shield'];
